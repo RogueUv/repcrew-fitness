@@ -17,6 +17,7 @@ import {
   getNextProgression,
 } from './utils/helpers';
 import BottomNav from './components/BottomNav';
+import RepCrewSplash from './components/RepCrewSplash';
 import WorkoutPlayerModal from './components/WorkoutPlayerModal';
 import WorkoutDetailSheet from './components/WorkoutDetailSheet';
 import ConfettiBurst from './components/ConfettiBurst';
@@ -39,6 +40,7 @@ const DEMO_PARTNERS = [
 ];
 
 export default function App() {
+  const [showSplash, setShowSplash] = useState(true);
   const [state, setState] = useState(safeLoadState);
   const [activeTab, setActiveTab] = useState('today');
   const [activePlan, setActivePlan] = useState(null);
@@ -535,6 +537,14 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <div className="flex min-h-screen w-full items-center justify-center bg-[#020302] sm:py-6">
         <div className="app-canvas relative flex h-[100dvh] w-full max-w-[430px] flex-col overflow-hidden sm:h-[min(860px,calc(100vh-3rem))] sm:rounded-[38px] sm:border sm:border-white/[0.12] sm:shadow-phoneFrame">
+          {showSplash && (
+            <RepCrewSplash
+              ready
+              minimumDuration={1550}
+              onComplete={() => setShowSplash(false)}
+            />
+          )}
+
           <ConfettiBurst active={showGlobalConfetti} />
 
           {/* Mobile Frame Status Bar */}
